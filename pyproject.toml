@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "samefield"
+version = "0.1.0.dev0"
+description = "Tools for measuring and comparing astrophotography processing results"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "SameField contributors" }]
+keywords = ["astrophotography", "astronomy", "FITS", "image comparison"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "astropy>=6.1",
+    "numpy>=1.26",
+    "pillow>=10.4",
+    "scipy>=1.13",
+]
+
+[project.optional-dependencies]
+stars = ["opencv-python-headless>=4.10"]
+
+[project.scripts]
+samefield = "samefield.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=1.14", "ruff>=0.11"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 96
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+# Leave python_version unset. Each Python resolves its own NumPy, and mypy
+# must read those type stubs as the interpreter they were installed for.
+[tool.mypy]
+check_untyped_defs = true
+ignore_missing_imports = true
+warn_unused_ignores = true
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/samefield/**/*.py",
+    "/src/samefield/review/viewer.html",
+    "/tests/*.py",
+    "/examples/synthetic_pair.py",
+    "/examples/rosette/README.md",
+    "/docs/*.md",
+    "/uv.lock",
+]

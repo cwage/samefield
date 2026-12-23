@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SameField · Matched comparison</title>
+<style>
+  :root { color-scheme: dark; font: 16px/1.45 system-ui,sans-serif; background: #0c1017; color: #f4f6f9; }
+  body { max-width: 1300px; margin: auto; padding: 18px clamp(10px,3vw,36px); }
+  header,footer { display: flex; flex-wrap: wrap; gap: .4em 1.2em; align-items: baseline; justify-content: space-between; }
+  h1 { font-size: clamp(1.15rem,3vw,1.8rem); letter-spacing: -.025em; margin: 0; }
+  p { color: #bac5d6; font-size: .92rem; margin: .4em 0; }
+  main { margin: .9rem 0; font-size: .93rem; }
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  label { cursor: pointer; display: inline-block; padding: .55em .87em; margin: 0 .18em .44em 0; border: 1px solid #384452;
+          border-radius: 6px; color: #d3dfef; background: #151e2b; font-weight: 560; }
+  input:focus-visible + label { outline: 2px solid #fff; outline-offset: 2px; }
+  label:hover { background: #293748; }
+  input:checked + label { background: #d1dcea; border-color: #d1dcea; color: #111820; }
+  #reference:checked + label, .first { background: #79e1c9; color: #111820; border-color: #79e1c9; }
+  #candidate:checked + label, .second { background: #ffc67a; color: #111820; border-color: #ffc67a; }
+  .tag { display: inline-block; color: #91a1b7; width: 4rem; }
+  .key { display: grid; margin: .35em 0 0; }
+  .key strong { grid-area: 1/1; text-align: center; padding: .36em 0; font-size: .92rem; }
+  .stage { overflow: auto; background: #050609; border: 1px solid #2e3744; max-height: 78vh; }
+  figure { display: none; margin: auto; max-width: 100%; width: min(var(--w),var(--fit)); }
+  figure img { grid-area: 1/1; width: 100%; height: auto; display: block; }
+  #size:checked ~ .stage figure { width: var(--w); max-width: none; }
+  #field:checked ~ .stage .field, #crop:checked ~ .stage .crop { display: grid; grid-template-columns: 100%; }
+  .second { opacity: 0; }
+  #candidate:checked ~ * .second { opacity: 1; }
+  #blink:checked ~ * .second { animation: alternateStack 2.4s steps(1,end) infinite; }
+  @keyframes alternateStack { 0%,100% { opacity: 0; } 50% { opacity: 1; } }
+  details { border-top: 1px solid #384452; margin: 1rem auto; max-width: 54rem; }
+  summary { cursor: pointer; color: #d1dcea; padding: 1em 0; font-weight: 620; }
+  table { border-collapse: collapse; width: 100%; font-size: .94rem; font-variant-numeric: tabular-nums; }
+  th,td { padding: .58em .52em; border-bottom: 1px solid #303c4b; text-align: right; }
+  th:first-child { text-align: left; }
+  thead th:nth-child(2) { color: #79e1c9; }
+  thead th:nth-child(3) { color: #ffc67a; }
+  tbody th { font-weight: 480; }
+  details p { margin-top: .8em; line-height: 1.5; }
+  @media (max-width:630px) {
+    main { font-size: .79rem; }
+    label { padding: .7em .63em; }
+    .tag { display: block; margin: .35em 0; }
+    .key strong { font-size: .86rem; }
+    table { font-size: .79rem; }
+    th,td { padding: .62em .32em; }
+  }
+</style>
+<header><h1>SameField</h1><p>Registered linear images &nbsp; / &nbsp; Matched stellar flux and stretch</p></header>
+<main>
+  <span class="tag">View</span>
+  <input id="field" type="radio" name="view" checked><label for="field">Full field</label>
+  <input id="crop" type="radio" name="view"><label for="crop">Native crop</label>
+  <br>
+  <span class="tag">Stack</span>
+  <input id="reference" type="radio" name="stack" checked><label for="reference">Reference</label>
+  <input id="candidate" type="radio" name="stack"><label for="candidate">Candidate</label>
+  <input id="blink" type="radio" name="stack"><label for="blink">Blink</label>
+  <input id="size" type="checkbox"><label for="size">Actual size</label>
+  <div class="key">
+    <strong class="first">Reference</strong>
+    <strong class="second">Candidate</strong>
+  </div>
+  <div class="stage"><!--PAIRS--></div>
+</main>
+<footer><p>Blink alternates every 1.2 seconds. Select either stack to pause.</p>
+<p>Full field uses 4 × 4 means. Crops use native pixels.</p>
+</footer>
+<details>
+  <summary>Compare the measurements</summary>
+  <table aria-label="Measurements before the display stretch">
+    <thead><tr><th>Linear images</th><th>Reference</th><th>Candidate</th><th>Change</th></tr></thead>
+    <tbody><!--NUMBERS--></tbody>
+  </table>
+  <p>FWHM measures star width at half peak. The table compares medians for the same stars. Noise estimates use the reference flux scale.</p>
+  <p><!--SUMMARY--></p>
+</details>
+</html>
