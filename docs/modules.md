@@ -14,6 +14,7 @@ Module names are relative to [src/samefield](../src/samefield).
 | --- | --- |
 | `calibration.flats` | Plane residuals, flat scatter and sector-based dust measurements. The caller supplies the center and can set the ring geometry. |
 | `calibration.gradients` | Paired background planes, strip levels, sensitivity to sky selection and row or column steps. |
+| `calibration.patterns` | [Compare recurring structure in flat sets](flat-patterns.md) after removing broad illumination. |
 | `calibration.strips` | Check an explicit dark and flat correction convention, then separate slope from residual curvature. |
 | `integration.coverage` | Project footprints, count coverage and locate source points on a crop. Supply the matrices and crop origin. |
 | `integration.selection` | Group exposures by time and pier side. Compare flux and width cuts on supplied measurements. Return frame numbers and depth estimates. |
