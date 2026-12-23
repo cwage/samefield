@@ -48,6 +48,12 @@ sky positions to individual functions. Keep application control, proprietary
 formats, site configuration, file discovery, naming, credentials and approvals
 in that project.
 
+## Sharing a finished image
+
+The [standalone PNG export example](png-export.md) makes a size-limited upload
+copy of an already finished sRGB image on Linux. It uses external tools and
+runs independently of the Python package.
+
 ## Assumptions to revisit on another field
 
 * Star detection and mask radii reflect the sampling in the original

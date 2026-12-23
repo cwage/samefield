@@ -60,5 +60,6 @@ include = [
     "/examples/*.py",
     "/examples/rosette/README.md",
     "/docs/*.md",
+    "/examples/astrobin-export.sh",
     "/uv.lock",
 ]
