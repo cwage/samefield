@@ -22,6 +22,7 @@ Module names are relative to [src/samefield](../src/samefield).
 | `measurements.skyfit` | Scaled median absolute deviation and iterative background fits on arrays of any suitable size. |
 | `measurements.profiles` | Elliptical Gaussian fits, aperture checks, eccentricity and wing flux. |
 | `measurements.photometry` | Sensor-coordinate aperture photometry, peak checks, transparency and spatial drift. |
+| `measurements.sequence` | [Measure relative stellar flux](sequence-flux.md) across dithers and pier flips. |
 | `measurements.noise` | Freeze a sky mask, compare the local stellar gain and apply one global brightness match. |
 | `measurements.detection` | Pick anchors from a third image and count gained and lost detections at fixed positions. |
 | `measurements.faint` | Check for repeatable contrast in dark tiles against a shifted control. |
