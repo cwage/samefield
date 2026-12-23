@@ -19,6 +19,7 @@ Module names are relative to [src/samefield](../src/samefield).
 | `integration.coverage` | Project footprints, count coverage and locate source points on a crop. Supply the matrices and crop origin. |
 | `integration.selection` | Group exposures by time and pier side. Compare flux and width cuts on supplied measurements. Return frame numbers and depth estimates. |
 | `measurements.compare` | Matched aperture fluxes, radial FWHM, centroid offsets and native and block noise. Also report the shared sky and sample limits. |
+| `measurements.corners` | [Compare stellar size and elongation](corner-stars.md) by radius and corner. Read a catalog or use the optional display-image example. |
 | `measurements.skyfit` | Scaled median absolute deviation and iterative background fits on arrays of any suitable size. |
 | `measurements.profiles` | Elliptical Gaussian fits, aperture checks, eccentricity and wing flux. |
 | `measurements.photometry` | Sensor-coordinate aperture photometry, peak checks, transparency and spatial drift. |

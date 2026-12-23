@@ -30,6 +30,7 @@ dependencies = [
 
 [project.optional-dependencies]
 stars = ["opencv-python-headless>=4.10"]
+corners = ["sep>=1.4"]
 
 [project.scripts]
 samefield = "samefield.cli:main"
